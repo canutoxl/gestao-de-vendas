@@ -1,0 +1,11 @@
+<script setup>
+import { ref, onMounted } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
+import { ArrowLeft, UserRound, CalendarDays, Wallet, Hash, Mail } from 'lucide-vue-next';
+import api from '../services/api';
+const route=useRoute(), router=useRouter(), venda=ref(null), erro=ref(''), carregando=ref(true);
+const moeda=v=>Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const dataBR=v=>new Date(`${String(v).slice(0,10)}T12:00:00`).toLocaleDateString('pt-BR');
+onMounted(async()=>{try{const {data}=await api.get(`/vendas/${route.params.id}`);venda.value=data;}catch(e){erro.value=e.response?.data?.mensagem||'Não foi possível carregar a venda.';}finally{carregando.value=false;}});
+</script>
+<template><div class="app-shell"><header class="topbar"><div class="brand"><span class="brand-mark small">GV</span><span>Gestão de Vendas</span></div><button class="back-button" @click="router.push('/vendas')"><ArrowLeft :size="17"/> Voltar para vendas</button></header><main class="content detail-content"><p class="eyebrow">ÁREA DO ADMINISTRADOR</p><h1>Detalhes da Venda</h1><p class="muted">Visualização completa do registro selecionado.</p><div v-if="carregando" class="panel empty">Carregando...</div><div v-else-if="erro" class="notice">{{ erro }}</div><section v-else-if="venda" class="panel detail-panel"><div class="detail-top"><div><span class="count-tag">VENDA #{{ String(venda.id).padStart(4,'0') }}</span><h2>{{ venda.cliente }}</h2></div><strong class="detail-value">{{ moeda(venda.valor) }}</strong></div><div class="detail-grid"><div class="detail-item"><Hash/><div><span>Código da venda</span><strong>#{{ venda.id }}</strong></div></div><div class="detail-item"><CalendarDays/><div><span>Data</span><strong>{{ dataBR(venda.data) }}</strong></div></div><div class="detail-item"><Wallet/><div><span>Valor</span><strong>{{ moeda(venda.valor) }}</strong></div></div><div class="detail-item"><UserRound/><div><span>Vendedor responsável</span><strong>{{ venda.vendedor_nome }}</strong></div></div><div class="detail-item"><Mail/><div><span>E-mail do vendedor</span><strong>{{ venda.vendedor_email }}</strong></div></div></div></section></main></div></template>
