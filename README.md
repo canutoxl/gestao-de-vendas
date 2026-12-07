@@ -1,7 +1,6 @@
-
 # Sistema de Gestão de Vendas
 
-Sistema web desenvolvido como atividade da disciplina de Programação Web M3.
+Sistema web para gerenciamento de vendas, desenvolvido como atividade da disciplina de Programação Web M3.
 
 ## Tecnologias utilizadas
 
@@ -11,48 +10,77 @@ Sistema web desenvolvido como atividade da disciplina de Programação Web M3.
 - MySQL
 - Axios
 - Vue Router
-- JWT (autenticação)
-- Bcrypt (criptografia de senhas)
+- JWT
+- Bcrypt
 
 ## Funcionalidades
 
 - Login de usuários.
-- Autenticação utilizando JWT.
-- Controle de acesso por tipo de usuário.
-- Listagem de vendas.
+- Autenticação com JWT.
+- Senhas armazenadas com hash usando Bcrypt.
+- Controle de acesso por perfil.
 - Vendedores visualizam somente suas próprias vendas.
 - Administradores visualizam todas as vendas.
-- Administradores podem consultar os detalhes de cada venda.
+- Administradores podem acessar os detalhes das vendas.
+- Proteção de rotas no frontend.
 - Logout.
 
-## Como executar o projeto
+## Estrutura do projeto
 
-### 1. Banco de dados
+```text
+gestao-vendas/
+├── backend/
+│   ├── middlewares/
+│   ├── routes/
+│   ├── scripts/
+│   ├── database.sql
+│   ├── db.js
+│   ├── server.js
+│   └── .env.example
+├── frontend/
+│   └── src/
+│       ├── router/
+│       └── views/
+└── README.md
+```
 
-Crie o banco de dados MySQL chamado `gestao_vendas` e configure as tabelas `usuarios` e `vendas`.
+## 1. Configuração do banco de dados
 
-### 2. Backend
+1. Abra o MySQL Workbench.
+2. Abra e execute o arquivo `backend/database.sql`.
+3. O banco `gestao_vendas` e as tabelas necessárias serão criados.
 
-Entre na pasta backend:
+## 2. Configuração do backend
+
+Entre na pasta do backend:
 
 ```bash
 cd backend
+```
+
+Instale as dependências:
+
+```bash
 npm install
 ```
 
-Crie um arquivo `.env` seguindo o modelo abaixo:
+Crie uma cópia do arquivo `.env.example` com o nome `.env`.
+
+Configure os dados de conexão com o MySQL e a chave secreta JWT.
+
+Exemplo:
 
 ```env
 PORT=3000
-JWT_SECRET=coloque_uma_chave_secreta_aqui
-DB_HOST=127.0.0.1
+DB_HOST=localhost
 DB_PORT=3306
 DB_USER=root
-DB_PASSWORD=sua_senha_do_mysql
+DB_PASSWORD=sua_senha
 DB_NAME=gestao_vendas
+JWT_SECRET=sua_chave_secreta
 ```
 
-Execute os scripts de cadastro:
+Execute os scripts para criar os usuários e as vendas de teste:
 
 ```bash
 node scripts/criarUsuarios.js
@@ -65,26 +93,62 @@ Inicie o servidor:
 node server.js
 ```
 
-### 3. Frontend
+O backend será executado na porta 3000.
 
-Em outro terminal, entre na pasta frontend:
+## 3. Configuração do frontend
+
+Abra outro terminal e entre na pasta do frontend:
 
 ```bash
 cd frontend
+```
+
+Instale as dependências:
+
+```bash
 npm install
+```
+
+Inicie o frontend:
+
+```bash
 npm run dev
 ```
 
-Acesse: http://localhost:5173/
+O frontend será disponibilizado em:
 
-## Usuários para teste
+http://localhost:5173/
 
-| Tipo | Email | Senha |
+## 4. Usuários para teste
+
+| Perfil | E-mail | Senha |
 |---|---|---|
 | Administrador | admin@teste.com | Admin123! |
-| Vendedor 1 | vendedor1@teste.com | Vendedor123! |
-| Vendedor 2 | vendedor2@teste.com | Vendedor456! |
+| Vendedor | vendedor1@teste.com | Vendedor123! |
+| Vendedor | vendedor2@teste.com | Vendedor456! |
+
+## 5. Regras de acesso
+
+**Administrador:**
+- Visualiza todas as vendas.
+- Pode acessar os detalhes de qualquer venda.
+
+**Vendedor:**
+- Visualiza somente suas próprias vendas.
+- Não pode acessar os detalhes individuais das vendas.
+
+## 6. API
+
+| Método | Rota | Descrição |
+|---|---|---|
+| POST | `/api/auth/login` | Realiza o login |
+| GET | `/api/vendas` | Lista as vendas conforme o perfil |
+| GET | `/api/vendas/:id` | Consulta detalhes de uma venda (somente administrador) |
+
+## 7. Dados de teste
+
+O projeto possui scripts para cadastrar três usuários de teste e dez vendas distribuídas entre os dois vendedores.
 
 ## Autor
 
-Desenvolvido para a disciplina de Programação Web M3.
+Projeto desenvolvido como atividade acadêmica da disciplina de Programação Web M3.
