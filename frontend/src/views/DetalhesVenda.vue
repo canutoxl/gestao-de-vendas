@@ -32,7 +32,7 @@ async function carregarVenda() {
         if (error.response?.status === 401) {
             localStorage.removeItem('token');
             localStorage.removeItem('usuario');
-            router.push('/');
+            router.push('/login');
         }
     } finally {
         carregando.value = false;

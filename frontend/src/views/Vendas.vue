@@ -39,7 +39,7 @@ async function carregarVendas() {
         if (error.response?.status === 401) {
             localStorage.removeItem('token');
             localStorage.removeItem('usuario');
-            router.push('/');
+            router.push('/login');
         }
     } finally {
         carregando.value = false;
@@ -49,7 +49,7 @@ async function carregarVendas() {
 function sair() {
     localStorage.removeItem('token');
     localStorage.removeItem('usuario');
-    router.push('/');
+    router.push('/login');
 }
 
 function verDetalhes(id) {

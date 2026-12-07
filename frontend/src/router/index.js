@@ -8,6 +8,10 @@ import DetalhesVenda from '../views/DetalhesVenda.vue';
 const routes = [
     {
         path: '/',
+        redirect: '/login'
+    },
+    {
+        path: '/login',
         name: 'Login',
         component: Login
     },
@@ -35,7 +39,7 @@ router.beforeEach((to, from, next) => {
     const usuario = JSON.parse(localStorage.getItem('usuario') || 'null');
 
     if (to.meta.requerLogin && !token) {
-        return next('/');
+        return next('/login');
     }
 
     if (to.meta.papel && usuario?.papel !== to.meta.papel) {
