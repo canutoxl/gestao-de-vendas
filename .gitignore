@@ -1,0 +1,13 @@
+# Dependências
+node_modules/
+**/node_modules/
+
+# Arquivos de configuração e senhas
+.env
+.env.*
+
+# Arquivos gerados pelo Vite
+frontend/dist/
+
+# Logs
+*.log
