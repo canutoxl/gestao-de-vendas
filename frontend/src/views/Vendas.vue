@@ -10,6 +10,12 @@ const vendas = ref([]);
 const erro = ref('');
 const carregando = ref(true);
 
+const aviso = ref(
+    sessionStorage.getItem('avisoAcessoNegado') || ''
+);
+
+sessionStorage.removeItem('avisoAcessoNegado');
+
 const usuario = JSON.parse(localStorage.getItem('usuario') || 'null');
 
 async function carregarVendas() {
@@ -67,6 +73,8 @@ onMounted(carregarVendas);
         </header>
 
         <main>
+            <p v-if="aviso" class="aviso">{{ aviso }}</p>
+
             <h2>Lista de Vendas</h2>
 
             <p v-if="carregando">Carregando vendas...</p>
@@ -174,5 +182,14 @@ th {
 
 .erro {
     color: #dc2626;
+}
+
+.aviso {
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 14px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-weight: bold;
 }
 </style>

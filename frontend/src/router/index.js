@@ -39,6 +39,11 @@ router.beforeEach((to, from, next) => {
     }
 
     if (to.meta.papel && usuario?.papel !== to.meta.papel) {
+        sessionStorage.setItem(
+            'avisoAcessoNegado',
+            'Você não tem permissão para acessar os detalhes desta venda.'
+        );
+
         return next('/vendas');
     }
 
